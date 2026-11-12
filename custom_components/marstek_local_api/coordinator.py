@@ -478,6 +478,12 @@ class MarstekDataUpdateCoordinator(DataUpdateCoordinator):
                     es_status["bat_power"] = self.compatibility.scale_value(
                         es_status["bat_power"], "bat_power"
                     )
+                # VenusE FW 154+: bat_power not in ES response, derive from ongrid_power
+                # ongrid_power sign: negative = charging from grid, positive = discharging to grid
+                # bat_power sign convention: positive = charging, negative = discharging
+                elif "ongrid_power" in es_status:
+                    es_status["bat_power"] = -es_status["ongrid_power"]
+
                 if "total_grid_input_energy" in es_status:
                     es_status["total_grid_input_energy"] = self.compatibility.scale_value(
                         es_status["total_grid_input_energy"], "total_grid_input_energy"
