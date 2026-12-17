@@ -77,6 +77,7 @@ After setup you can return to **Settings → Devices & Services → Marstek Loca
 | **Energy system (ES)** | `battery_power` | W | Pack power (positive = charge) | 1x | 60 |
 |  | `battery_power_in` / `battery_power_out` | W | Split charge/discharge power | 1x | 60 |
 |  | `battery_state` | text | `charging` / `discharging` / `idle` | 1x | 60 |
+|  | `inverter_state_number` | — | `1` standby, `2` charging, `3` discharging (derived from battery power) | 1x | 60 |
 |  | `grid_power` | W | Grid import/export (positive = import) | 1x | 60 |
 |  | `offgrid_power` | W | Off-grid load | 1x | 60 |
 |  | `pv_power_es` | W | Solar production reported via ES | 1x | 60 |
@@ -91,6 +92,8 @@ After setup you can return to **Settings → Devices & Services → Marstek Loca
 |  | `wifi_ssid`, `wifi_ip`, `wifi_gateway`, `wifi_subnet`, `wifi_dns` | text | Wi-Fi configuration | 10x | 600 |
 | **Device info** | `device_model`, `firmware_version`, `ble_mac`, `wifi_mac`, `device_ip` | text | Identification fields | 10x | 600 |
 | **Diagnostics** | `last_message_received` | seconds | Time since the last successful poll | 1x | 60 |
+
+`inverter_state_number` only reports states derivable from battery power. The local API does not provide enough information to distinguish sleep, backup/fault, OTA upgrade, or bypass states.
 
 Every sensor listed above also exists in an aggregated form under the **Marstek System** device whenever you manage multiple batteries together (prefixed with `system_`).
 

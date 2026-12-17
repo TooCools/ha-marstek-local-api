@@ -64,6 +64,23 @@ def _available_capacity_kwh(data: dict) -> float | None:
         return None
 
 
+def _inverter_state_number(data: dict) -> int | None:
+    """Derive the inverter state number from battery power."""
+    battery_power = data.get("es", {}).get("bat_power")
+    if battery_power is None:
+        return None
+    try:
+        battery_power = float(battery_power)
+    except (TypeError, ValueError):
+        return None
+
+    if battery_power > 0:
+        return 2
+    if battery_power < 0:
+        return 3
+    return 1
+
+
 SENSOR_TYPES: tuple[MarstekSensorEntityDescription, ...] = (
     # Battery sensors
     MarstekSensorEntityDescription(
@@ -168,6 +185,13 @@ SENSOR_TYPES: tuple[MarstekSensorEntityDescription, ...] = (
             else "discharging" if (data.get("es", {}).get("bat_power", 0) or 0) < 0
             else "idle"
         ),
+        category="es",
+    ),
+    MarstekSensorEntityDescription(
+        key="inverter_state_number",
+        name="Inverter state number",
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=_inverter_state_number,
         category="es",
     ),
     MarstekSensorEntityDescription(
